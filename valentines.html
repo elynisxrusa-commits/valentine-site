@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #f9c5d1, #fddde6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 12px;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .emoji {
+      font-size: 34px;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 44px 38px;
+      border-radius: 32px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 1.8em;
+      color: #b44b6a;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #5a3a44;
+      margin-bottom: 24px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #f4a6b8;
+      color: white;
+      box-shadow: 0 6px 15px rgba(244,166,184,0.6);
+    }
+
+    .no {
+      background: #f1d6dc;
+      color: #7a4a57;
+      position: absolute;
+      left: 180px;
+    }
+
+    #response {
+      margin-top: 24px;
+      font-size: 1.3em;
+      color: #b44b6a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DENSE emoji background -->
+  <div class="bg">
+    <!-- row 1 -->
+    <div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">🥞</div><div class="emoji">💌</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div>
+    <!-- row 2 -->
+    <div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div>
+    <!-- row 3 -->
+    <div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div>
+    <!-- row 4 -->
+    <div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div>
+    <!-- row 5 -->
+    <div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div>
+    <!-- row 6 -->
+    <div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div>
+    <!-- row 7 -->
+    <div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div>
+    <!-- row 8 -->
+    <div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div><div class="emoji">🌷</div><div class="emoji">💌</div><div class="emoji">🥞</div><div class="emoji">🍫</div><div class="emoji">💗</div><div class="emoji">🍪</div>
+  </div>
+
+  <div class="card">
+    <h1>NIKITA DES NIKITAAA</h1>
+    <p>
+      Would you give me the honor<br>
+      to be my Valentine? 💗
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">Yes 💕</button>
+      <button class="no" onmouseover="moveButton()">No 🙈</button>
+    </div>
+
+    <div id="response"></div>
+  </div>
+
+  <!-- MUSIQUE -->
+  <audio id="loveMusic" src="music.mp3"></audio>
+
+  <script>
+    function yesClick() {
+      document.getElementById('response').innerHTML = "There’s my girl 😉💗";
+      document.getElementById("loveMusic").play();
+    }
+
+    function moveButton() {
+      const btn = document.querySelector('.no');
+      const x = Math.random() * 260;
+      const y = Math.random() * 50;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
